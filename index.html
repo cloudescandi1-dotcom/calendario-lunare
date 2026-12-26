@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario lunare a 13 mesi - gratis, fasi della Luna e zodiaco</title>
+<meta name="description" content="Calendario lunare a 13 mesi da 28 giorni, gratuito: fasi della Luna, data normale, segni del Sole e della Luna, oroscopo della settimana a 13 segni. Nessuna registrazione.">
+<meta name="theme-color" content="#0a0705">
+<link rel="icon" type="image/png" sizes="16x16" href="icone/scheda-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icone/scheda-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icone/scheda-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icone/icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Calendario lunare">
+<meta property="og:title" content="Calendario lunare. 13 mesi. Una Luna.">
+<meta property="og:description" content="Fasi della Luna, 13 mesi da 28 giorni e oroscopo a 13 segni. Gratis, senza registrazione.">
+<meta property="og:url" content="https://cloudescandi1-dotcom.github.io/calendario-lunare/">
+<meta property="og:image" content="https://cloudescandi1-dotcom.github.io/calendario-lunare/icone/anteprima-link.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Luna del sito su un cielo stellato, con la scritta: Calendario lunare. 13 mesi. Una Luna.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="guardia.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="scrub" id="scrub">
+  <div class="stage" id="stage">
+    <canvas class="stars s1" aria-hidden="true"></canvas>
+    <canvas class="stars s2" aria-hidden="true"></canvas>
+    <canvas class="stars s3" aria-hidden="true"></canvas>
+    <button type="button" id="info-btn" class="info-btn" aria-label="Informazioni">i</button>
+    <div class="titolo" id="big"><h1 class="big">13 mesi. <br>Una Luna.</h1><p class="sub">Il calendario lunare, gratis per tutti.</p></div>
+    <div class="mid" id="mid">
+      <figure class="fig fl"><svg id="cost-luna" class="cost" viewBox="0 0 100 100" role="img" aria-label="Costellazione della Luna"></svg>
+        <figcaption><small>Luna</small><b id="n-luna"></b></figcaption></figure>
+      <div class="slot" id="slot" aria-hidden="true"></div>
+      <figure class="fig fr"><svg id="cost-sole" class="cost" viewBox="0 0 100 100" role="img" aria-label="Costellazione del Sole"></svg>
+        <figcaption><small>Sole</small><b id="n-sole"></b></figcaption></figure>
+    </div>
+    <div class="card" id="card" aria-live="polite">
+      <div class="card-ifc" id="card-ifc"></div>
+      <div class="card-greg" id="card-greg"></div>
+      <div class="card-ph" id="card-ph"></div>
+      <div class="card-btns"><button type="button" id="torna" class="alt">Torna a oggi</button><button type="button" class="share-btn dark" data-share>Condividi</button></div>
+      <p class="hint">Scorri, o trascina la Luna</p>
+    </div>
+  </div>
+</header>
+
+<div id="moon" class="moon-wrap" tabindex="0" role="slider" aria-label="Luna: trascina o usa le frecce per cambiare giorno" aria-valuemin="-60" aria-valuemax="120" aria-valuenow="0"></div>
+
+<main class="sheet" id="sheet">
+  <div class="sheet-in">
+    <nav class="salta" aria-label="Sezioni della pagina"><a href="#oroscopo">Oroscopo</a><a href="#natale">Tema natale</a><a href="#sol">Mese Sol</a><a href="#ofiuco">Ofiuco</a><a href="#segni">13 segni</a></nav>
+    <div class="cal-top">
+      <div>
+        <h2 id="mese-titolo"></h2>
+        <p id="mese-sub" class="sub2"></p>
+      </div>
+      <div class="cal-ctl">
+        <button type="button" id="info-btn2" class="info-btn2" aria-label="Informazioni">i</button>
+        <button type="button" id="prev" aria-label="Mese precedente">&#8249;</button>
+        <button type="button" id="next" aria-label="Mese successivo">&#8250;</button>
+      </div>
+    </div>
+    <div class="ctl2">
+      <label for="year" class="sr">Anno</label><select id="year"></select>
+      <button type="button" id="oggi-btn" class="alt">Oggi</button>
+    </div>
+    <div class="wdrow" aria-hidden="true"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span></div>
+    <div id="gridwrap" class="gridwrap"><div id="mgrid" class="mgrid"></div></div>
+    <div id="speciali" class="speciali"></div>
+    <section id="detail" class="detail" aria-live="polite"></section>
+    <section id="oroscopo" class="oro" aria-labelledby="oro-t">
+      <h2 id="oro-t">Oroscopo</h2>
+      <p class="lead">Un testo breve per ogni segno, costruito sul cielo di questa settimana.</p>
+      <div class="oro-nav">
+        <button type="button" id="oro-prev" aria-label="Settimana precedente">&#8249;</button>
+        <p id="oro-sett" class="oro-sett" aria-live="polite"></p>
+        <button type="button" id="oro-next" aria-label="Settimana successiva">&#8250;</button>
+      </div>
+      <p class="oro-ora"><button type="button" id="oro-oggi" class="alt" hidden>Questa settimana</button></p>
+      <div class="nat-f"><label for="oro-segno">Il tuo segno, dal giorno di nascita</label><select id="oro-segno"></select></div>
+      <p class="oro-sistema">Qui i segni sono 13: conta la costellazione che il Sole aveva dietro di sé quel giorno. Può essere diversa dal segno dei soliti oroscopi, che ne usano 12. Le date dell'elenco sono quelle normali, come sulla carta d'identità.</p>
+      <div id="oro-testo" class="oro-testo" aria-live="polite"></div>
+      <h3 class="oro-h">Il cielo della settimana</h3>
+      <div id="oro-cielo"></div>
+      <p class="oro-nota">I dati del cielo sono calcolati. I testi sono tradizione e svago, non scienza.</p>
+    </section>
+    <section id="natale" class="natale" aria-labelledby="nat-t">
+      <h2 id="nat-t">Tema natale</h2>
+      <p class="lead">Dove si trovavano il Sole, la Luna e i pianeti nel momento della tua nascita? Metti data, ora e luogo: vedi il segno astrologico accanto alla costellazione vera.</p>
+      <form id="nat-form" class="nat-form" novalidate autocomplete="off">
+        <p class="nat-guida">Scrivi la data normale, quella della carta d'identità. Al calendario a 13 mesi pensiamo noi.</p>
+        <div class="nat-grid">
+          <div class="nat-f"><label for="nat-data">Data di nascita</label><input type="date" id="nat-data" min="1900-01-01" max="2050-12-31" required></div>
+          <div class="nat-f"><label for="nat-ora">Ora di nascita</label><input type="time" id="nat-ora"></div>
+        </div>
+        <label class="nat-chk"><input type="checkbox" id="nat-noora"> Non conosco l'ora</label>
+        <div class="nat-f"><label for="nat-luogo">Luogo di nascita</label><select id="nat-luogo"></select></div>
+        <div id="nat-man" class="nat-man" hidden>
+          <div class="nat-f"><label for="nat-lat">Latitudine (nord +, sud -)</label><input type="text" id="nat-lat" inputmode="decimal" placeholder="45.46" maxlength="12"></div>
+          <div class="nat-f"><label for="nat-lon">Longitudine (est +, ovest -)</label><input type="text" id="nat-lon" inputmode="decimal" placeholder="9.19" maxlength="12"></div>
+          <div class="nat-f"><label for="nat-tz">Fuso orario</label><input type="text" id="nat-tz" placeholder="Europe/Rome" maxlength="40" autocapitalize="off" spellcheck="false"></div>
+        </div>
+        <button type="submit" class="alt nat-go">Calcola</button>
+        <p class="nat-priv">I tuoi dati restano sul tuo dispositivo, non vengono inviati né salvati.</p>
+      </form>
+      <p id="nat-err" class="nat-err" role="alert" hidden></p>
+      <div id="nat-ris" class="nat-ris" aria-live="polite"></div>
+    </section>
+    <section id="sol" class="ofi" aria-labelledby="sol-t">
+      <h2 id="sol-t">Il mese Sol</h2>
+      <p class="lead">È il mese in più. Sta tra Giugno e Luglio.</p>
+      <div class="sol-riga" aria-hidden="true"><span>G</span><span>F</span><span>M</span><span>A</span><span>M</span><span>G</span><b>Sol</b><span>L</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+      <h3>Quando cade</h3>
+      <p>Dal 18 giugno al 15 luglio del calendario normale. È così ogni anno, anche in quelli bisestili.</p>
+      <p><button type="button" class="alt" data-mese="7">Vai al mese Sol</button></p>
+      <h3>Perché serve</h3>
+      <p>13 mesi da 28 giorni fanno 364 giorni. Così i mesi sono tutti uguali: quattro settimane precise. Con 12 mesi da 28 giorni ne mancherebbero 29: Sol riempie quasi tutto il buco.</p>
+      <h3>I giorni che avanzano</h3>
+      <p>Un anno ha 365 giorni, quindi ne resta uno. È il <b>Giorno dell'Anno</b>, il 31 dicembre: sta fuori dai mesi. Negli anni bisestili c'è anche il <b>Giorno Bisestile</b>, il 17 giugno, subito prima di Sol.</p>
+      <h3>Perché si chiama Sol</h3>
+      <p>Viene da «sole». In questo mese cade il solstizio d'estate: nel nostro emisfero è il giorno con più luce, e a mezzogiorno il Sole è più alto che in tutto il resto dell'anno. <span id="sol-solst"></span></p>
+      <h3>Da dove viene</h3>
+      <p>L'idea è di Moses Cotsworth, che la presentò nel 1902. Voleva mesi tutti uguali, facili da confrontare. A George Eastman, il fondatore della Kodak, piacque molto: la sua azienda usò il calendario a 13 mesi dal 1928, per più di cinquant'anni.</p>
+      <h3>Che cosa non è</h3>
+      <p class="ofi-avviso">Sol non è un mese lunare. Da una Luna nuova all'altra passano circa 29 giorni e mezzo, non 28: per questo le fasi cambiano data ogni mese. E Sol non è un segno: il mese in più non c'entra con il 13° segno, l'<a href="#ofiuco" class="sg-link">Ofiuco</a>.</p>
+      <h3>E i giorni della settimana?</h3>
+      <p>Nella tabella ogni mese comincia di domenica. È la settimana del calendario a 13 mesi, che quasi mai va insieme a quella normale. Per sapere il giorno vero tocca una data e leggi «Data normale».</p>
+      <h3>Curiosità</h3>
+      <ul class="ofi-cur">
+        <li><b>Sempre venerdì 13.</b> Se il mese comincia di domenica, il 13 è venerdì. Nella settimana di questo calendario succede in tutti i 13 mesi.</li>
+        <li><b>Discusso dal mondo intero.</b> Nel 1931 la Società delle Nazioni tenne una conferenza sulla riforma del calendario, e si parlò anche di questo. Non si scelse niente: nessun Paese lo ha mai adottato.</li>
+        <li><b>Un'idea ancora più vecchia.</b> Già nel 1849 il filosofo francese Auguste Comte aveva proposto un calendario di 13 mesi da 28 giorni.</li>
+      </ul>
+      <h3>Se il tuo compleanno è in Sol</h3>
+      <p>Festeggi in un mese che sul calendario di casa non c'è, nella stagione delle giornate più lunghe.</p>
+    </section>
+    <section id="ofiuco" class="ofi" aria-labelledby="ofi-t">
+      <h2 id="ofi-t">Ofiuco, il 13° segno</h2>
+      <p class="lead">È la costellazione che gli oroscopi di solito non nominano. Eppure il Sole ci passa davanti ogni anno.</p>
+      <figure class="ofi-fig"><svg id="ofi-svg" class="ofi-svg" viewBox="0 0 100 90" role="img" aria-label="Disegno delle stelle dell'Ofiuco, con il Serpente ai due lati"></svg>
+        <figcaption><span class="k-uomo">Ofiuco</span><span class="k-serp">Serpente</span></figcaption></figure>
+      <h3>Chi è</h3>
+      <p>Il nome viene dal greco e vuol dire «colui che regge il serpente». Di solito lo si riconosce in Asclepio, figlio di Apollo. Il mito greco racconta che vide un serpente salvarne un altro con un'erba, e ne imparò il segreto. Diventò così bravo da riportare in vita i morti. A Zeus sembrò troppo: lo fermò con un fulmine, poi lo mise tra le stelle.</p>
+      <h3>Che forma ha</h3>
+      <p>Somiglia a una grande casa un po' storta, con il tetto a punta: la stella in cima è la testa dell'uomo. Il Serpente gli passa davanti e sporge dai due lati: a destra la testa, a sinistra la coda. Dall'Italia si cerca nelle sere d'estate, guardando verso sud, sopra lo Scorpione.</p>
+      <h3>Quando ci passa il Sole</h3>
+      <p id="ofi-date"></p>
+      <h3>Che carattere avrebbe</h3>
+      <p class="ofi-avviso">Come segno, l'Ofiuco non ha una tradizione antica: è un'idea moderna, proposta nel 1970. Il ritratto qui sotto è un gioco nostro, ispirato al mito.</p>
+      <ul class="ofi-car">
+        <li><b>Vuole capire.</b> Davanti a un serpente gli altri scappano. L'Ofiuco si ferma a guardare come si muove.</li>
+        <li><b>Impara osservando.</b> Prima guarda, poi prova. Le domande gli piacciono più delle risposte pronte.</li>
+        <li><b>Ha la mano ferma.</b> Tiene il serpente senza stringerlo: quando intorno c'è agitazione, abbassa la voce.</li>
+        <li><b>Non sa fermarsi.</b> È il suo difetto: vuole sempre arrivare in fondo. Ogni tanto gli serve un amico che dica «basta così».</li>
+      </ul>
+      <h3>Perché non è tra i 12</h3>
+      <p>I Babilonesi divisero la strada del Sole in 12 parti uguali, per farla andare d'accordo con un calendario di 12 mesi. Le costellazioni toccate dal Sole però sono 13, e una restò fuori. Non è un errore: i segni dell'astrologia sono 12 parti uguali, non costellazioni.</p>
+      <h3>Curiosità</h3>
+      <ul class="ofi-cur">
+        <li><b>La stella di Keplero.</b> Nell'ottobre del 1604 qui apparve una stella nuova, visibile a occhio nudo per più di un anno. Keplero la studiò a lungo. Era una supernova, una stella che esplode: è l'ultima vista a occhio nudo nella nostra galassia.</li>
+        <li><b>La stella che corre.</b> La stella di Barnard è quella che si sposta più in fretta nel nostro cielo. In fretta per modo di dire: per spostarsi quanto è larga la Luna piena ci mette circa 180 anni. È vicina, a circa 6 anni luce, ma per vederla serve un telescopio.</li>
+        <li><b>Una culla di stelle.</b> Vicino alla stella Rho Ophiuchi c'è la zona di nascita di stelle più vicina a noi, a circa 390 anni luce. Il telescopio Webb l'ha fotografata per festeggiare il suo primo anno di lavoro, nel 2023.</li>
+        <li><b>Un serpente in due pezzi.</b> Il Serpente è l'unica delle 88 costellazioni divisa in due parti separate. In mezzo c'è l'Ofiuco.</li>
+        <li><b>Non è una novità.</b> L'astronomo Tolomeo lo mise nel suo elenco di 48 costellazioni quasi 1.900 anni fa.</li>
+        <li><b>«La NASA ha cambiato i segni»: falso.</b> La notizia gira ogni tanto, ma la NASA ha risposto che non ha cambiato nessun segno: si occupa di astronomia, non di astrologia.</li>
+      </ul>
+      <p class="ofi-link"><a href="#segno-Ofiuco" class="sg-link" data-segno="Ofiuco">La scheda dell'Ofiuco tra i 13 segni</a></p>
+      <p class="ofi-link"><a href="#oroscopo" class="sg-link" data-oroscopo="Ofiuco">L'oroscopo dell'Ofiuco</a></p>
+    </section>
+    <section id="segni" class="segni">
+      <h2>I 13 segni</h2>
+      <p>Il calendario mostra il cielo come si vede guardando in alto. Sul bordo di ogni costellazione ci sono linee ufficiali, stabilite dall'Unione Astronomica Internazionale: è con queste che si decide in quale costellazione si trovano il Sole e la Luna.</p>
+      <h3>Sole in...</h3>
+      <p>È la costellazione che il Sole ha dietro di sé in quel giorno. Ci resta da circa una settimana (lo Scorpione) a più di un mese (la Vergine). Non coincide con il «segno» dell'astrologia, che si calcola in un altro modo (vedi sotto).</p>
+      <h3>Luna in...</h3>
+      <p>È la costellazione che ha dietro di sé la Luna. La Luna fa il giro del cielo in circa 27 giorni e un terzo (27,3), quindi cambia costellazione ogni due o tre giorni circa. Il tempo tra una Luna nuova e la successiva è un'altra cosa: 29,5 giorni. Qualche volta la Luna passa anche davanti a costellazioni vicine allo zodiaco, e allora il suo nome compare nella scheda del giorno.</p>
+      <h3>Perché 13 e non 12?</h3>
+      <p>L'astrologia occidentale usa da più di 2.000 anni 12 segni uguali da 30 gradi, legati alle stagioni: il primo parte dall'equinozio di primavera. Le costellazioni invece hanno misure diverse, e per la precessione degli equinozi (una lentissima oscillazione dell'asse terrestre, circa 26.000 anni per un giro) l'equinozio si è spostato rispetto alle stelle di quasi un mese. Per questo oggi le date dei segni e quelle delle costellazioni non coincidono. Inoltre il Sole passa anche davanti all'Ofiuco. Questo calendario mostra le 13 costellazioni così come sono nel cielo.</p>
+      <div id="segni-lista" class="segni-lista"></div>
+    </section>
+    <p class="print-fonte">Calendario lunare a 13 mesi - gratis · © 2026 Impresa Gigi</p>
+    <footer>
+      <p>© 2026 Impresa Gigi. Tutti i diritti riservati.</p>
+    </footer>
+  </div>
+</main>
+
+<div id="info" class="info-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="info-t">
+  <div class="info-card">
+    <h2 id="info-t">Info</h2>
+    <ul>
+      <li>Ogni mese ha 28 giorni, quattro settimane esatte, e comincia sempre di domenica.</li>
+      <li>Le fasi della Luna sono calcolate con formule astronomiche e confrontate con i dati dell'osservatorio della Marina degli Stati Uniti.</li>
+      <li>Le ore delle fasi sono in ora italiana, con uno scarto di pochi minuti.</li>
+      <li>I 13 mesi sono da 28 giorni fissi: le fasi della Luna sono mostrate giorno per giorno, ma non segnano l'inizio dei mesi.</li>
+      <li>Le costellazioni sono disegnate con le posizioni reali delle stelle. Per sapere dove si trovano Sole e Luna si usano i confini ufficiali delle costellazioni.</li>
+      <li>Il tema natale è calcolato sul tuo dispositivo: data, ora e luogo non vengono inviati né salvati.</li>
+      <li>L'oroscopo usa le 13 costellazioni e il cielo calcolato della settimana. I testi seguono regole fisse: stessa settimana, stesso testo. Sono uno svago, non una previsione.</li>
+      <li>Gratis, senza registrazione, senza cookie.</li>
+      <li>Il sito è ospitato su GitHub, che può registrare l'indirizzo IP dei visitatori.</li>
+    </ul>
+    <p class="cred">© 2026 Impresa Gigi. Tutti i diritti riservati.<br>Dati delle stelle: d3-celestial di Olaf Frohn · <a href="LICENZA-dati-stelle.txt" target="_blank" rel="noopener noreferrer">licenza</a></p>
+    <button type="button" id="info-x" class="alt">Chiudi</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="psnotice" class="toast ps" role="status" hidden><span>Ti piace? Condividi il calendario</span><button type="button" data-share class="alt">Condividi</button></div>
+
+<script src="astro.js"></script>
+<script src="tredici.js"></script>
+<script src="confini.js"></script>
+<script src="cielo.js"></script>
+<script src="segni.js"></script>
+<script src="citta.js"></script>
+<script src="natale-testi.js"></script>
+<script src="natale.js"></script>
+<script src="oroscopo-testi.js"></script>
+<script src="oroscopo.js"></script>
+<script src="costellazioni.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
