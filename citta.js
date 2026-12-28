@@ -55,8 +55,104 @@
     ['Los Angeles',34.05,-118.24,'America/Los_Angeles'],['Miami',25.76,-80.19,'America/New_York'],['New York',40.71,-74.01,'America/New_York'],
     ['Rio de Janeiro',-22.91,-43.17,'America/Sao_Paulo'],['San Francisco',37.77,-122.42,'America/Los_Angeles'],['San Paolo',-23.55,-46.63,'America/Sao_Paulo'],
     ['Santiago del Cile',-33.45,-70.67,'America/Santiago'],['Toronto',43.65,-79.38,'America/Toronto'],['Vancouver',49.28,-123.12,'America/Vancouver'],
-    ['Washington',38.91,-77.04,'America/New_York']
+    ['Washington',38.91,-77.04,'America/New_York'],
+    // capitali e altre grandi citta'
+    ['Tirana',41.33,19.82,'Europe/Tirane'],['Durazzo',41.32,19.45,'Europe/Tirane'],['Valona',40.47,19.49,'Europe/Tirane'],
+    ['Sarajevo',43.86,18.41,'Europe/Sarajevo'],['Skopje',42.00,21.43,'Europe/Skopje'],['Podgorica',42.44,19.26,'Europe/Podgorica'],
+    ['Pristina',42.66,21.17,'Europe/Belgrade'],['Lubiana',46.06,14.51,'Europe/Ljubljana'],['Spalato',43.51,16.44,'Europe/Zagreb'],
+    ['Sofia',42.70,23.32,'Europe/Sofia'],['Salonicco',40.64,22.94,'Europe/Athens'],['Chișinău',47.01,28.86,'Europe/Chisinau'],
+    ['Cluj-Napoca',46.77,23.60,'Europe/Bucharest'],['Iași',47.16,27.59,'Europe/Bucharest'],['Timișoara',45.76,21.23,'Europe/Bucharest'],
+    ['Bratislava',48.15,17.11,'Europe/Bratislava'],['Cracovia',50.06,19.94,'Europe/Warsaw'],['Leopoli',49.84,24.03,'Europe/Kyiv'],
+    ['Odessa',46.48,30.73,'Europe/Kyiv'],['Kharkiv',49.99,36.23,'Europe/Kyiv'],['Minsk',53.90,27.57,'Europe/Minsk'],
+    ['Vilnius',54.69,25.28,'Europe/Vilnius'],['Riga',56.95,24.11,'Europe/Riga'],['Tallinn',59.44,24.75,'Europe/Tallinn'],
+    ['San Pietroburgo',59.94,30.31,'Europe/Moscow'],['Reykjavik',64.15,-21.94,'Atlantic/Reykjavik'],['Edimburgo',55.95,-3.19,'Europe/London'],
+    ['Glasgow',55.86,-4.25,'Europe/London'],['Manchester',53.48,-2.24,'Europe/London'],['Birmingham',52.49,-1.89,'Europe/London'],
+    ['Liverpool',53.41,-2.98,'Europe/London'],['Cork',51.90,-8.47,'Europe/Dublin'],['Lione',45.76,4.84,'Europe/Paris'],
+    ['Marsiglia',43.30,5.37,'Europe/Paris'],['Nizza',43.70,7.27,'Europe/Paris'],['Tolosa',43.60,1.44,'Europe/Paris'],
+    ['Bordeaux',44.84,-0.58,'Europe/Paris'],['Strasburgo',48.57,7.75,'Europe/Paris'],['Lussemburgo',49.61,6.13,'Europe/Luxembourg'],
+    ['Rotterdam',51.92,4.48,'Europe/Amsterdam'],['Anversa',51.22,4.40,'Europe/Brussels'],['Liegi',50.63,5.57,'Europe/Brussels'],
+    ['Colonia',50.94,6.96,'Europe/Berlin'],['Düsseldorf',51.23,6.78,'Europe/Berlin'],['Stoccarda',48.78,9.18,'Europe/Berlin'],
+    ['Dresda',51.05,13.74,'Europe/Berlin'],['Norimberga',49.45,11.08,'Europe/Berlin'],['Berna',46.95,7.45,'Europe/Zurich'],
+    ['Basilea',47.56,7.59,'Europe/Zurich'],['Lugano',46.01,8.95,'Europe/Zurich'],['Losanna',46.52,6.63,'Europe/Zurich'],
+    ['Salisburgo',47.80,13.04,'Europe/Vienna'],['Innsbruck',47.27,11.39,'Europe/Vienna'],['Graz',47.07,15.44,'Europe/Vienna'],
+    ['Valencia (Spagna)',39.47,-0.38,'Europe/Madrid'],['Siviglia',37.39,-5.98,'Europe/Madrid'],['Malaga',36.72,-4.42,'Europe/Madrid'],
+    ['Bilbao',43.26,-2.93,'Europe/Madrid'],['Palma di Maiorca',39.57,2.65,'Europe/Madrid'],['Las Palmas',28.12,-15.43,'Atlantic/Canary'],
+    ['Porto',41.15,-8.61,'Europe/Lisbon'],['Göteborg',57.71,11.97,'Europe/Stockholm'],['La Valletta',35.90,14.51,'Europe/Malta'],
+    ['Monaco (Principato)',43.73,7.42,'Europe/Monaco'],['San Marino',43.94,12.45,'Europe/San_Marino'],['Nicosia',35.17,33.36,'Asia/Nicosia'],
+    ['Ankara',39.93,32.86,'Europe/Istanbul'],['Smirne',38.42,27.14,'Europe/Istanbul'],
+    ['Algeri',36.75,3.06,'Africa/Algiers'],['Orano',35.70,-0.63,'Africa/Algiers'],['Rabat',34.02,-6.84,'Africa/Casablanca'],
+    ['Fès',34.03,-5.00,'Africa/Casablanca'],['Marrakech',31.63,-7.99,'Africa/Casablanca'],['Tangeri',35.77,-5.80,'Africa/Casablanca'],
+    ['Tripoli (Libia)',32.89,13.19,'Africa/Tripoli'],['Bengasi',32.12,20.07,'Africa/Tripoli'],['Alessandria d\'Egitto',31.20,29.92,'Africa/Cairo'],
+    ['Khartum',15.50,32.56,'Africa/Khartoum'],['Asmara',15.32,38.93,'Africa/Asmera'],['Addis Abeba',9.03,38.74,'Africa/Addis_Ababa'],
+    ['Mogadiscio',2.05,45.32,'Africa/Mogadishu'],['Gibuti',11.59,43.15,'Africa/Djibouti'],['Kampala',0.35,32.58,'Africa/Kampala'],
+    ['Kigali',-1.94,30.06,'Africa/Kigali'],['Dar es Salaam',-6.79,39.21,'Africa/Dar_es_Salaam'],['Kinshasa',-4.32,15.31,'Africa/Kinshasa'],
+    ['Brazzaville',-4.27,15.28,'Africa/Brazzaville'],['Luanda',-8.84,13.23,'Africa/Luanda'],['Lusaka',-15.39,28.32,'Africa/Lusaka'],
+    ['Harare',-17.83,31.05,'Africa/Harare'],['Maputo',-25.97,32.57,'Africa/Maputo'],['Antananarivo',-18.88,47.51,'Indian/Antananarivo'],
+    ['Città del Capo',-33.92,18.42,'Africa/Johannesburg'],['Durban',-29.86,31.02,'Africa/Johannesburg'],['Pretoria',-25.75,28.19,'Africa/Johannesburg'],
+    ['Windhoek',-22.56,17.08,'Africa/Windhoek'],['Abidjan',5.36,-4.01,'Africa/Abidjan'],['Accra',5.60,-0.19,'Africa/Accra'],
+    ['Dakar',14.72,-17.47,'Africa/Dakar'],['Bamako',12.64,-8.00,'Africa/Bamako'],['Ouagadougou',12.37,-1.52,'Africa/Ouagadougou'],
+    ['Niamey',13.51,2.11,'Africa/Niamey'],['Cotonou',6.37,2.42,'Africa/Porto-Novo'],['Lomé',6.13,1.22,'Africa/Lome'],
+    ['Abuja',9.06,7.49,'Africa/Lagos'],['Benin City (Nigeria)',6.34,5.62,'Africa/Lagos'],['Kano',12.00,8.52,'Africa/Lagos'],
+    ['Douala',4.05,9.70,'Africa/Douala'],['Yaoundé',3.87,11.52,'Africa/Douala'],['Conakry',9.54,-13.68,'Africa/Conakry'],
+    ['Freetown',8.48,-13.23,'Africa/Freetown'],['Monrovia',6.30,-10.80,'Africa/Monrovia'],['Banjul',13.45,-16.58,'Africa/Banjul'],
+    ['Praia',14.93,-23.51,'Atlantic/Cape_Verde'],['Libreville',0.39,9.45,'Africa/Libreville'],['Port Louis',-20.16,57.50,'Indian/Mauritius'],
+    ['Gerusalemme',31.78,35.22,'Asia/Jerusalem'],['Haifa',32.79,34.99,'Asia/Jerusalem'],['Betlemme',31.71,35.20,'Asia/Hebron'],
+    ['Gaza',31.50,34.47,'Asia/Gaza'],['Amman',31.95,35.93,'Asia/Amman'],['Beirut',33.89,35.50,'Asia/Beirut'],
+    ['Damasco',33.51,36.29,'Asia/Damascus'],['Aleppo',36.20,37.13,'Asia/Damascus'],['Baghdad',33.31,44.37,'Asia/Baghdad'],
+    ['Kuwait City',29.38,47.98,'Asia/Kuwait'],['Riad',24.71,46.68,'Asia/Riyadh'],['Gedda',21.49,39.19,'Asia/Riyadh'],
+    ['La Mecca',21.42,39.83,'Asia/Riyadh'],['Doha',25.29,51.53,'Asia/Qatar'],['Abu Dhabi',24.45,54.38,'Asia/Dubai'],
+    ['Mascate',23.59,58.38,'Asia/Muscat'],['Sana\'a',15.37,44.19,'Asia/Aden'],['Tbilisi',41.70,44.80,'Asia/Tbilisi'],
+    ['Erevan',40.18,44.51,'Asia/Yerevan'],['Baku',40.41,49.87,'Asia/Baku'],['Kabul',34.53,69.17,'Asia/Kabul'],
+    ['Karachi',24.86,67.00,'Asia/Karachi'],['Lahore',31.55,74.34,'Asia/Karachi'],['Islamabad',33.68,73.05,'Asia/Karachi'],
+    ['Calcutta',22.57,88.36,'Asia/Kolkata'],['Chennai',13.08,80.27,'Asia/Kolkata'],['Bangalore',12.97,77.59,'Asia/Kolkata'],
+    ['Hyderabad (India)',17.39,78.49,'Asia/Kolkata'],['Amritsar',31.63,74.87,'Asia/Kolkata'],['Kathmandu',27.72,85.32,'Asia/Katmandu'],
+    ['Colombo',6.93,79.86,'Asia/Colombo'],['Tashkent',41.30,69.24,'Asia/Tashkent'],['Almaty',43.24,76.89,'Asia/Almaty'],
+    ['Astana',51.17,71.43,'Asia/Almaty'],['Ekaterinburg',56.84,60.61,'Asia/Yekaterinburg'],['Novosibirsk',55.03,82.92,'Asia/Novosibirsk'],
+    ['Vladivostok',43.12,131.89,'Asia/Vladivostok'],['Canton',23.13,113.26,'Asia/Shanghai'],['Shenzhen',22.54,114.06,'Asia/Shanghai'],
+    ['Wenzhou',28.00,120.70,'Asia/Shanghai'],['Chongqing',29.56,106.55,'Asia/Shanghai'],['Taipei',25.03,121.57,'Asia/Taipei'],
+    ['Macao',22.20,113.54,'Asia/Macau'],['Busan',35.18,129.08,'Asia/Seoul'],['Pyongyang',39.04,125.76,'Asia/Pyongyang'],
+    ['Osaka',34.69,135.50,'Asia/Tokyo'],['Kyoto',35.01,135.77,'Asia/Tokyo'],['Ulan Bator',47.89,106.91,'Asia/Ulaanbaatar'],
+    ['Hanoi',21.03,105.85,'Asia/Bangkok'],['Ho Chi Minh (Saigon)',10.78,106.70,'Asia/Saigon'],['Phnom Penh',11.56,104.92,'Asia/Phnom_Penh'],
+    ['Vientiane',17.97,102.63,'Asia/Vientiane'],['Yangon',16.84,96.17,'Asia/Rangoon'],['Kuala Lumpur',3.14,101.69,'Asia/Kuala_Lumpur'],
+    ['Surabaya',-7.26,112.75,'Asia/Jakarta'],['Denpasar (Bali)',-8.65,115.22,'Asia/Makassar'],['Cebu',10.32,123.89,'Asia/Manila'],
+    ['Davao',7.07,125.61,'Asia/Manila'],
+    ['Brisbane',-27.47,153.03,'Australia/Brisbane'],['Perth',-31.95,115.86,'Australia/Perth'],['Adelaide',-34.93,138.60,'Australia/Adelaide'],
+    ['Canberra',-35.28,149.13,'Australia/Sydney'],['Wellington',-41.29,174.78,'Pacific/Auckland'],['Christchurch',-43.53,172.64,'Pacific/Auckland'],
+    ['Suva',-18.14,178.44,'Pacific/Fiji'],['Honolulu',21.31,-157.86,'Pacific/Honolulu'],
+    ['Montréal',45.50,-73.57,'America/Toronto'],['Ottawa',45.42,-75.70,'America/Toronto'],['Québec',46.81,-71.21,'America/Toronto'],
+    ['Calgary',51.05,-114.07,'America/Edmonton'],['Edmonton',53.55,-113.49,'America/Edmonton'],['Winnipeg',49.90,-97.14,'America/Winnipeg'],
+    ['Halifax',44.65,-63.58,'America/Halifax'],['Filadelfia',39.95,-75.17,'America/New_York'],['Atlanta',33.75,-84.39,'America/New_York'],
+    ['Detroit',42.33,-83.05,'America/Detroit'],['Houston',29.76,-95.37,'America/Chicago'],['Dallas',32.78,-96.80,'America/Chicago'],
+    ['San Antonio',29.42,-98.49,'America/Chicago'],['New Orleans',29.95,-90.07,'America/Chicago'],['Minneapolis',44.98,-93.27,'America/Chicago'],
+    ['Phoenix',33.45,-112.07,'America/Phoenix'],['Las Vegas',36.17,-115.14,'America/Los_Angeles'],['San Diego',32.72,-117.16,'America/Los_Angeles'],
+    ['Seattle',47.61,-122.33,'America/Los_Angeles'],['Salt Lake City',40.76,-111.89,'America/Denver'],['Anchorage',61.22,-149.90,'America/Anchorage'],
+    ['Guadalajara (Messico)',20.66,-103.35,'America/Mexico_City'],['Monterrey',25.69,-100.32,'America/Monterrey'],['Tijuana',32.53,-117.02,'America/Tijuana'],
+    ['Cancún',21.16,-86.85,'America/Cancun'],['Città del Guatemala',14.63,-90.51,'America/Guatemala'],['San Salvador',13.70,-89.20,'America/El_Salvador'],
+    ['Tegucigalpa',14.07,-87.19,'America/Tegucigalpa'],['Managua',12.13,-86.25,'America/Managua'],['San José (Costa Rica)',9.93,-84.08,'America/Costa_Rica'],
+    ['Panama',8.98,-79.52,'America/Panama'],['Kingston (Giamaica)',17.97,-76.79,'America/Jamaica'],['Port-au-Prince',18.54,-72.34,'America/Port-au-Prince'],
+    ['Santo Domingo',18.48,-69.93,'America/Santo_Domingo'],['San Juan (Porto Rico)',18.47,-66.11,'America/Puerto_Rico'],['Port of Spain',10.65,-61.51,'America/Port_of_Spain'],
+    ['Medellín',6.24,-75.58,'America/Bogota'],['Cali',3.45,-76.53,'America/Bogota'],['Barranquilla',10.97,-74.80,'America/Bogota'],
+    ['Maracaibo',10.65,-71.64,'America/Caracas'],['Quito',-0.18,-78.47,'America/Guayaquil'],['Guayaquil',-2.19,-79.89,'America/Guayaquil'],
+    ['La Paz (Bolivia)',-16.50,-68.15,'America/La_Paz'],['Santa Cruz (Bolivia)',-17.78,-63.18,'America/La_Paz'],['Asunción',-25.28,-57.63,'America/Asuncion'],
+    ['Montevideo',-34.90,-56.16,'America/Montevideo'],['Córdoba (Argentina)',-31.42,-64.18,'America/Cordoba'],['Rosario',-32.95,-60.64,'America/Cordoba'],
+    ['Mendoza',-32.89,-68.84,'America/Mendoza'],['Brasilia',-15.79,-47.88,'America/Sao_Paulo'],['Belo Horizonte',-19.92,-43.94,'America/Sao_Paulo'],
+    ['Curitiba',-25.43,-49.27,'America/Sao_Paulo'],['Porto Alegre',-30.03,-51.23,'America/Sao_Paulo'],['Salvador (Brasile)',-12.97,-38.50,'America/Bahia'],
+    ['Fortaleza',-3.73,-38.53,'America/Fortaleza'],['Recife',-8.05,-34.88,'America/Recife'],['Belém',-1.46,-48.49,'America/Belem'],
+    ['Manaus',-3.12,-60.02,'America/Manaus'],['Georgetown (Guyana)',6.80,-58.16,'America/Guyana'],['Paramaribo',5.85,-55.20,'America/Paramaribo']
   ];
-  var api = { italia: IT, mondo: WORLD };
+  // gruppi del menu, ognuno in ordine alfabetico
+  var IN_EUROPA = { 'Atlantic/Reykjavik': 1, 'Atlantic/Canary': 1, 'Asia/Nicosia': 1 };
+  function zona(c) {
+    var p = c[3].split('/')[0];
+    if (p === 'Europe' || IN_EUROPA[c[3]]) return 'Europa';
+    if (p === 'Africa' || p === 'Indian' || p === 'Atlantic') return 'Africa';
+    return p === 'Asia' ? 'Asia' : p === 'America' ? 'America' : 'Oceania e Pacifico';
+  }
+  function gruppi() {
+    return ['Europa', 'Africa', 'Asia', 'America', 'Oceania e Pacifico'].map(function (z) {
+      return [z, WORLD.filter(function (c) { return zona(c) === z; }).sort(function (a, b) { return a[0].localeCompare(b[0], 'it'); })];
+    });
+  }
+  var api = { italia: IT, mondo: WORLD, gruppi: gruppi };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CittaNatale = api;
 })(typeof window !== 'undefined' ? window : globalThis);

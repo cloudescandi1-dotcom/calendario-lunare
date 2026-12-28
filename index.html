@@ -99,15 +99,27 @@
       <form id="nat-form" class="nat-form" novalidate autocomplete="off">
         <p class="nat-guida">Scrivi la data normale, quella della carta d'identità. Al calendario a 13 mesi pensiamo noi.</p>
         <div class="nat-grid">
-          <div class="nat-f"><label for="nat-data">Data di nascita</label><input type="date" id="nat-data" min="1900-01-01" max="2050-12-31" required></div>
-          <div class="nat-f"><label for="nat-ora">Ora di nascita</label><input type="time" id="nat-ora"></div>
+          <div class="nat-f"><label for="nat-data">Data di nascita</label><input type="date" id="nat-data" min="1900-01-01" max="2050-12-31" required aria-describedby="nat-data-err"></div>
+          <div class="nat-f"><label for="nat-ora">Ora di nascita</label><input type="time" id="nat-ora" aria-describedby="nat-ora-err"></div>
         </div>
+        <p id="nat-data-err" class="nat-ferr" hidden></p>
+        <p id="nat-ora-err" class="nat-ferr" hidden></p>
         <label class="nat-chk"><input type="checkbox" id="nat-noora"> Non conosco l'ora</label>
-        <div class="nat-f"><label for="nat-luogo">Luogo di nascita</label><select id="nat-luogo"></select></div>
+        <div class="nat-f"><label for="nat-luogo">Luogo di nascita</label><select id="nat-luogo" aria-describedby="nat-luogo-err"></select><p id="nat-luogo-err" class="nat-ferr" hidden></p></div>
         <div id="nat-man" class="nat-man" hidden>
-          <div class="nat-f"><label for="nat-lat">Latitudine (nord +, sud -)</label><input type="text" id="nat-lat" inputmode="decimal" placeholder="45.46" maxlength="12"></div>
-          <div class="nat-f"><label for="nat-lon">Longitudine (est +, ovest -)</label><input type="text" id="nat-lon" inputmode="decimal" placeholder="9.19" maxlength="12"></div>
-          <div class="nat-f"><label for="nat-tz">Fuso orario</label><input type="text" id="nat-tz" placeholder="Europe/Rome" maxlength="40" autocapitalize="off" spellcheck="false"></div>
+          <p class="nat-aiuto">Scrivi il numero senza segno e tocca la direzione. Se hai copiato le coordinate da una mappa, incollale insieme in uno dei due campi.</p>
+          <div class="nat-f"><label for="nat-lat">Latitudine</label>
+            <div class="nat-coord"><input type="text" id="nat-lat" inputmode="decimal" placeholder="es. 23,55" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="nat-lat-err"><div class="nat-scelta" role="radiogroup" aria-label="Latitudine: Nord o Sud"><label><input type="radio" name="nat-ns" value="N" aria-describedby="nat-lat-err"><span>Nord</span></label><label><input type="radio" name="nat-ns" value="S" aria-describedby="nat-lat-err"><span>Sud</span></label></div></div>
+            <p id="nat-lat-err" class="nat-ferr" hidden></p></div>
+          <div class="nat-f"><label for="nat-lon">Longitudine</label>
+            <div class="nat-coord"><input type="text" id="nat-lon" inputmode="decimal" placeholder="es. 46,63" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="nat-lon-err"><div class="nat-scelta" role="radiogroup" aria-label="Longitudine: Est o Ovest"><label><input type="radio" name="nat-eo" value="E" aria-describedby="nat-lon-err"><span>Est</span></label><label><input type="radio" name="nat-eo" value="O" aria-describedby="nat-lon-err"><span>Ovest</span></label></div></div>
+            <p id="nat-lon-err" class="nat-ferr" hidden></p></div>
+          <div class="nat-f"><label for="nat-tz">Fuso orario: cerca il Paese o una grande città</label>
+            <input type="text" id="nat-tz" placeholder="Per esempio: Brasile" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="nat-tz-lista" aria-autocomplete="list" aria-describedby="nat-tz-ok nat-tz-err">
+            <p id="nat-tz-err" class="nat-ferr" hidden></p>
+            <p id="nat-tz-num" class="sr" role="status"></p>
+            <ul id="nat-tz-lista" class="nat-lista" role="listbox" aria-label="Fusi orari" hidden></ul>
+            <p id="nat-tz-ok" class="nat-ok" hidden></p></div>
         </div>
         <button type="submit" class="alt nat-go">Calcola</button>
         <p class="nat-priv">I tuoi dati restano sul tuo dispositivo, non vengono inviati né salvati.</p>
@@ -222,6 +234,7 @@
 <script src="cielo.js"></script>
 <script src="segni.js"></script>
 <script src="citta.js"></script>
+<script src="fusi.js"></script>
 <script src="natale-testi.js"></script>
 <script src="natale.js"></script>
 <script src="oroscopo-testi.js"></script>

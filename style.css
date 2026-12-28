@@ -307,3 +307,26 @@ button.alt { background:var(--accent); color:#fff; } button.alt:hover { backgrou
 .nat-cosa[open] summary::after, .nat-spieg[open] summary::after { content:"\2212"; }
 .nat-cosa summary:focus-visible, .nat-spieg summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
 .nat-cosa { margin-bottom:-8px; } .nat-cosa p { margin:0 0 10px; }
+
+/* Tema natale: luogo scritto a mano ed errori accanto al campo */
+.nat-aiuto { font-size:.92rem; line-height:1.4; margin:0 4px 12px; }
+.nat-coord { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:8px; }
+.nat-scelta { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.nat-f .nat-scelta label { position:relative; display:block; margin:0; font-size:16px; color:var(--ink); cursor:pointer; }
+.nat-man .nat-scelta input { position:absolute; top:0; left:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.nat-scelta span { display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:14px; background:#fff; box-shadow:inset 0 0 0 1px #d2d2d7; touch-action:manipulation; }
+.nat-scelta input:checked + span { background:var(--accent); color:#fff; font-weight:600; box-shadow:none; }
+.nat-scelta input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+.nat-man .nat-f input[type=text] { min-height:48px; }
+.nat-lista { list-style:none; margin:8px 0 0; padding:0; max-height:272px; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#fff; border-radius:14px; border:1px solid #d2d2d7; }
+.nat-lista[hidden], .nat-ok[hidden], .nat-ferr[hidden] { display:none; }
+.nat-lista li { padding:11px 14px; min-height:48px; font-size:16px; line-height:1.35; border-top:1px solid var(--line); }
+.nat-lista li:first-child { border-top:0; }
+.nat-lista li[role=option] { cursor:pointer; touch-action:manipulation; }
+.nat-lista li small { display:block; font-size:.88rem; color:var(--muted); }
+.nat-lista li.su, .nat-lista li[role=option]:active { background:#e8f1fb; }
+.nat-lista li.nat-tit { min-height:0; padding:9px 14px 7px; font-size:.85rem; color:var(--muted); }
+.nat-ok { margin:8px 4px 0; font-size:.95rem; line-height:1.4; }
+.nat-ferr { color:#b3261e; font-size:.95rem; line-height:1.4; margin:6px 4px 0; }
+.nat-form [aria-invalid=true] { box-shadow:inset 0 0 0 2px #b3261e !important; }
+@media (max-width:340px) { .nat-coord { grid-template-columns:1fr; } }

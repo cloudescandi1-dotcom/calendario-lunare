@@ -455,22 +455,115 @@
 
   // ---------- Tema natale (tutto nel browser: nessuna rete, nessun salvataggio, nessun dato nell'URL) ----------
   function initNatale() {
-    var N = window.Natale, CT = window.CittaNatale, form = $('nat-form');
-    if (!N || !CT || !form) return;
+    var N = window.Natale, CT = window.CittaNatale, FU = window.Fusi, form = $('nat-form');
+    if (!N || !CT || !FU || !form) return;
     var sel = $('nat-luogo'), man = $('nat-man'), ris = $('nat-ris'), err = $('nat-err'), places = [], h = '';
     function grp(label, arr) {
       h += '<optgroup label="' + esc(label) + '">';
       arr.forEach(function (c) { places.push(c); h += '<option value="' + (places.length - 1) + '"' + (c[0] === 'Roma' ? ' selected' : '') + '>' + esc(c[0]) + '</option>'; });
       h += '</optgroup>';
     }
-    grp('Città italiane', CT.italia); grp('Città del mondo', CT.mondo);
+    grp('Città italiane', CT.italia); CT.gruppi().forEach(function (g) { grp(g[0], g[1]); });
     h += '<optgroup label="Altro"><option value="manuale">Un altro luogo (lo scrivo io)</option></optgroup>';
     sel.innerHTML = h;
-    sel.addEventListener('change', function () { man.hidden = sel.value !== 'manuale'; });
-    $('nat-noora').addEventListener('change', function () { $('nat-ora').disabled = $('nat-noora').checked; });
+    sel.addEventListener('change', function () { man.hidden = sel.value !== 'manuale'; ['luogo', 'lat', 'lon', 'tz'].forEach(togliErr); });
+    $('nat-noora').addEventListener('change', function () { $('nat-ora').disabled = $('nat-noora').checked; togliErr('ora'); });
+    ['data', 'ora'].forEach(function (id) { $('nat-' + id).addEventListener('input', function () { togliErr(id); }); });
 
-    function mostraErr(m) { err.textContent = m; err.hidden = false; ris.innerHTML = ''; }
-    function num(v) { var t = String(v).trim().replace(',', '.'); return /^[-+]?\d{1,3}(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; }
+    // ----- Errori: ognuno sotto il suo campo, tutti insieme -----
+    var CAMPI = ['data', 'ora', 'luogo', 'lat', 'lon', 'tz'], aperti = {};
+    function togliErr(id) {
+      if (!aperti[id]) return;
+      delete aperti[id]; $('nat-' + id + '-err').hidden = true; $('nat-' + id).removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+    function segnaErr(id, m, fuoco) {                 // fuoco: elemento da mettere a fuoco, se non e' il campo stesso
+      var p = $('nat-' + id + '-err'); p.textContent = m; p.hidden = false; aperti[id] = fuoco || $('nat-' + id);
+      if (!fuoco) $('nat-' + id).setAttribute('aria-invalid', 'true');
+    }
+    function mostraErrori() {
+      var v = CAMPI.filter(function (id) { return aperti[id]; }); if (!v.length) return false;
+      ris.innerHTML = '';
+      err.textContent = v.length === 1 ? 'C\'è una cosa da sistemare: guarda la scritta rossa qui sopra.' : 'Ci sono ' + v.length + ' cose da sistemare: guarda le scritte rosse qui sopra.'; err.hidden = false;
+      var el = aperti[v[0]]; el.focus({ preventScroll: true });
+      (el.closest('.nat-f') || el).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      return true;
+    }
+
+    // ----- Coordinate: numero senza segno piu' la scelta Nord/Sud, Est/Ovest -----
+    var ASSI = { lat: { nome: 'nat-ns', max: 66 }, lon: { nome: 'nat-eo', max: 180 } };
+    function verso(asse) { var r = form.querySelector('input[name=' + ASSI[asse].nome + ']:checked'); return r ? r.value : ''; }
+    function metti(asse, c) {
+      $('nat-' + asse).value = c.testo; togliErr(asse);
+      if (c.verso) form.querySelector('input[name=' + ASSI[asse].nome + '][value=' + c.verso + ']').checked = true;
+    }
+    function sistema(asse) {                          // legge il campo: se dentro c'e' la coppia riempie tutti e due
+      var t = $('nat-' + asse).value; if (!t.trim()) return null;
+      var c = FU.leggi(t, asse); if (c.lat) metti('lat', c.lat); if (c.lon) metti('lon', c.lon);
+      return c;
+    }
+    ['lat', 'lon'].forEach(function (asse) {
+      var campo = $('nat-' + asse), incolla = false;
+      campo.addEventListener('paste', function () { incolla = true; });
+      campo.addEventListener('input', function (e) {
+        togliErr(asse);
+        if (incolla || /^insertFrom(Paste|Drop)/.test(e.inputType || '')) { incolla = false; sistema(asse); }
+      });
+      campo.addEventListener('change', function () { sistema(asse); });
+      [].forEach.call(form.querySelectorAll('input[name=' + ASSI[asse].nome + ']'), function (r) { r.addEventListener('change', function () { togliErr(asse); }); });
+    });
+    function coordinata(asse) {                       // valore con il segno, oppure segna l'errore
+      var lat = asse === 'lat', c = sistema(asse), v = c && c[asse] && c[asse].v, d = verso(asse), nome = lat ? 'latitudine' : 'longitudine';
+      if (!c) segnaErr(asse, 'Scrivi la ' + nome + ', per esempio ' + (lat ? '23,55' : '46,63') + '.');
+      else if (c.errore === 'altro-campo') segnaErr(asse, lat ? 'Questa è una longitudine (Est o Ovest): va nel campo qui sotto.' : 'Questa è una latitudine (Nord o Sud): va nel campo qui sopra.');
+      else if (c.errore) segnaErr(asse, 'Non riesco a leggere la ' + nome + '. Scrivi solo il numero, per esempio ' + (lat ? '23,55, e tocca Nord o Sud.' : '46,63, e tocca Est o Ovest.'));
+      else if (lat && v > 90) segnaErr(asse, 'La latitudine arriva al massimo a 90. Forse è scambiata con la longitudine?');
+      else if (v > ASSI[asse].max) segnaErr(asse, lat ? 'Qui la latitudine può arrivare fino a 66: più vicino ai poli l\'Ascendente non è affidabile.' : 'La longitudine arriva al massimo a 180.');
+      else if (!d) segnaErr(asse, lat ? 'Tocca Nord o Sud. L\'Italia è a Nord.' : 'Tocca Est o Ovest. L\'Italia è a Est.', form.querySelector('input[name=' + ASSI[asse].nome + ']'));
+      else return (d === 'S' || d === 'O') && v ? -v : v;
+      return NaN;
+    }
+
+    // ----- Fuso orario: si cerca per Paese o citta' e si tocca la voce; niente e' scelto da solo -----
+    var tzC = $('nat-tz'), lista = $('nat-tz-lista'), tzOk = $('nat-tz-ok'), voci = null, mostrate = [], attiva = -1, fuso = null;
+    function chiudi() { lista.hidden = true; tzC.setAttribute('aria-expanded', 'false'); tzC.removeAttribute('aria-activedescendant'); attiva = -1; }
+    function scritta(asse) { var c = $('nat-' + asse).value.trim() && verso(asse) && FU.leggi($('nat-' + asse).value, asse)[asse]; return c && c.v <= (asse === 'lat' ? 90 : 180) ? (/[SO]/.test(verso(asse)) ? -c.v : c.v) : null; }
+    function elencoFusi() {
+      if (!voci) voci = FU.elenco(N.tzRisolto);
+      var q = fuso ? '' : tzC.value, h = '', a = scritta('lat'), o = scritta('lon');
+      var vic = q.trim() || a === null || o === null ? [] : FU.vicini(voci, CT.italia.concat(CT.mondo), a, o, 3);
+      mostrate = vic.concat(FU.cerca(voci, q).filter(function (x) { return vic.indexOf(x) < 0; }));
+      mostrate.forEach(function (x, i) {
+        if (vic.length && i === 0) h += '<li class="nat-tit" role="presentation">Vicini alle coordinate che hai scritto</li>';
+        if (vic.length && i === vic.length) h += '<li class="nat-tit" role="presentation">Tutti</li>';
+        h += '<li role="option" id="nat-tz-' + i + '" data-i="' + i + '" aria-selected="' + (x === fuso) + '">' + esc(x.nome) + (x.citta ? '<small>' + esc(x.citta) + '</small>' : '') + '</li>';
+      });
+      lista.innerHTML = h || '<li class="nat-tit" role="presentation">Nessun risultato. Prova con il nome del Paese.</li>';
+      lista.hidden = false; lista.scrollTop = 0; attiva = -1; tzC.setAttribute('aria-expanded', 'true'); tzC.removeAttribute('aria-activedescendant');
+      $('nat-tz-num').textContent = mostrate.length === 1 ? '1 risultato' : mostrate.length + ' risultati';
+    }
+    function scegli(i) {
+      fuso = mostrate[i]; if (!fuso) return;
+      tzC.value = fuso.nome; tzOk.textContent = '✓ Scelto: ' + fuso.etichetta; tzOk.hidden = false; togliErr('tz'); chiudi();
+    }
+    function muovi(k) {
+      if (!mostrate.length) return;
+      attiva = attiva < 0 ? (k > 0 ? 0 : mostrate.length - 1) : (attiva + k + mostrate.length) % mostrate.length;
+      [].forEach.call(lista.querySelectorAll('[role=option]'), function (li, i) { li.classList.toggle('su', i === attiva); });
+      var su = $('nat-tz-' + attiva), L = lista.getBoundingClientRect(), S = su.getBoundingClientRect(); tzC.setAttribute('aria-activedescendant', su.id);
+      if (S.top < L.top) lista.scrollTop -= L.top - S.top; else if (S.bottom > L.bottom) lista.scrollTop += S.bottom - L.bottom;
+    }
+    tzC.addEventListener('focus', function () { if (lista.hidden && !fuso) elencoFusi(); });
+    tzC.addEventListener('click', function () { if (lista.hidden) { if (fuso) tzC.select(); elencoFusi(); } });
+    tzC.addEventListener('input', function () { fuso = null; tzOk.hidden = true; togliErr('tz'); elencoFusi(); });     // se il testo cambia, la scelta di prima non vale piu'
+    tzC.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (lista.hidden) elencoFusi(); muovi(e.key === 'ArrowDown' ? 1 : -1); }
+      else if (e.key === 'Enter' && !lista.hidden) { e.preventDefault(); if (attiva >= 0) scegli(attiva); else if (mostrate.length === 1) scegli(0); }
+      else if (e.key === 'Escape' && !lista.hidden) chiudi();
+    });
+    lista.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    lista.addEventListener('click', function (e) { var li = e.target.closest('[role=option]'); if (li) scegli(+li.getAttribute('data-i')); });
+
     function zodiaco(c) { return ZOD[c] ? '' : '<span>non è tra le 13 dello zodiaco</span>'; }
     // significato (tradizione): chiuso, si apre con un tocco. Con due segni possibili (senza l'ora) li spiega tutti e due.
     function cosaVuolDire(id, segni) {
@@ -509,32 +602,35 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      err.hidden = true;
-      var dv = $('nat-data').value, dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dv);
-      if (!dv) return mostraErr('Scegli la data di nascita.');
-      if (!dm) return mostraErr('Il calcolo funziona per le nascite dal 1900 al 2050.');
-      var y = +dm[1], mo = +dm[2], d = +dm[3];
-      if (y < 1900 || y > 2050) return mostraErr('Il calcolo funziona per le nascite dal 1900 al 2050.');
-      var chk = new Date(Date.UTC(y, mo - 1, d));
-      if (chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== d) return mostraErr('La data non esiste.');
+      CAMPI.forEach(togliErr); err.hidden = true;
+      var dv = $('nat-data').value, dm = /^(\d+)-(\d{2})-(\d{2})$/.exec(dv), y = 0, mo = 0, d = 0;
+      if (!dm) segnaErr('data', $('nat-data').validity && $('nat-data').validity.badInput ? 'La data non è completa o non esiste: controlla giorno, mese e anno.' : 'Scegli la data di nascita.');
+      else {
+        y = +dm[1]; mo = +dm[2]; d = +dm[3];
+        var chk = new Date(Date.UTC(y, mo - 1, d));
+        if (y < 1900) segnaErr('data', 'Il calcolo parte dal 1900. Prima, in molti posti, ogni città aveva la sua ora: il risultato potrebbe essere sbagliato, e preferiamo non mostrarlo.');
+        else if (y > 2050) segnaErr('data', 'Il calcolo arriva fino al 2050: abbiamo controllato le posizioni dei pianeti solo fino a quell\'anno.');
+        else if (chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== d) segnaErr('data', 'Questa data non esiste.');
+      }
       var noOra = $('nat-noora').checked, hh = 12, mi = 0;
       if (!noOra) {
-        var tm = /^(\d{2}):(\d{2})$/.exec($('nat-ora').value);
-        if (!tm) return mostraErr("Scrivi l'ora di nascita, oppure spunta «Non conosco l'ora».");
-        hh = +tm[1]; mi = +tm[2];
-        if (hh > 23 || mi > 59) return mostraErr("L'ora non esiste.");
+        var tm = /^(\d{2}):(\d{2})/.exec($('nat-ora').value);
+        if (!tm) segnaErr('ora', "Scrivi l'ora di nascita, oppure spunta «Non conosco l'ora».");
+        else { hh = +tm[1]; mi = +tm[2]; }
       }
-      var nomeLuogo, lat, lon, tz;
-      if (sel.value === 'manuale') {
-        lat = num($('nat-lat').value); lon = num($('nat-lon').value); tz = $('nat-tz').value.trim();
-        if (!(lat >= -66 && lat <= 66)) return mostraErr("La latitudine deve essere un numero tra -66 e 66: più vicino ai poli l'ascendente non è affidabile.");
-        if (!(lon >= -180 && lon <= 180)) return mostraErr('La longitudine deve essere un numero tra -180 e 180.');
-        if (!/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(tz) || !N.tzRisolto(tz)) return mostraErr('Il fuso orario non è valido. Esempio: Europe/Rome.');
-        nomeLuogo = lat.toFixed(2) + ', ' + lon.toFixed(2);
+      var nomeLuogo, lat, lon, tz, aMano = sel.value === 'manuale';
+      function gradi(v, piu, meno) { return String(+Math.abs(v).toFixed(2)).replace('.', ',') + '° ' + (v < 0 ? meno : piu); }
+      if (aMano) {
+        sistema('lat'); sistema('lon');               // la coppia puo' essere in uno solo dei due campi: prima si dividono
+        lat = coordinata('lat'); lon = coordinata('lon');
+        if (fuso) tz = fuso.tz; else segnaErr('tz', tzC.value.trim() ? 'Tocca una voce dell\'elenco per confermare il fuso orario.' : 'Cerca il Paese di nascita e toccalo nell\'elenco.');
+        nomeLuogo = gradi(lat, 'Nord', 'Sud') + ', ' + gradi(lon, 'Est', 'Ovest');
       } else {
-        var c = places[+sel.value]; if (!c) return mostraErr('Scegli il luogo di nascita.');
-        nomeLuogo = c[0]; lat = c[1]; lon = c[2]; tz = c[3];
+        var c = places[+sel.value];
+        if (!c) segnaErr('luogo', 'Scegli il luogo di nascita.'); else { nomeLuogo = c[0]; lat = c[1]; lon = c[2]; tz = c[3]; }
       }
+      if (mostraErrori()) return;
+      chiudi();
       var r, lg = null, estremi = null;
       try {
         r = N.calcola({ y: y, mo: mo, d: d, h: hh, mi: mi, lat: lat, lon: lon, tz: tz });
@@ -543,7 +639,7 @@
           estremi = [[0, 0], [23, 59]].map(function (h2) { return N.calcola({ y: y, mo: mo, d: d, h: h2[0], mi: h2[1], lat: lat, lon: lon, tz: tz }).corpi; });
         }
       } catch (e2) {
-        return mostraErr("Questo browser non conosce il fuso orario di questo luogo. Scegli «Un altro luogo» e scrivi un fuso valido, per esempio Europe/Rome.");
+        segnaErr('luogo', 'Questo browser non conosce il fuso orario di questo luogo. Aggiorna il browser, oppure scegli una città vicina con la stessa ora.'); mostraErrori(); return;
       }
       var by = {}; r.corpi.forEach(function (c2) { by[c2.id] = c2; });
       // segni e costellazioni possibili: con l'ora uno solo; senza l'ora anche quelli di inizio e fine giornata
@@ -557,6 +653,11 @@
       var out = '<p class="nat-intest">' + d + ' ' + A.GREG_LONG[mo - 1] + ' ' + y + (noOra ? '' : ', ore ' + (hh < 10 ? '0' : '') + hh + ':' + (mi < 10 ? '0' : '') + mi) + ' - ' + esc(nomeLuogo) + '</p>';
       out += '<p class="nat-13">' + esc(window.Tredici.frase(y, mo, d)) + '</p>';
       if (noOra) out += '<p class="nat-avviso">Senza l\'ora non si può calcolare l\'Ascendente, e la Luna è solo indicativa: in una giornata si sposta di circa 13 gradi.</p>';
+      // luogo scritto a mano: fuso e longitudine devono andare d'accordo (15 gradi = 1 ora), se no forse c'e' uno sbaglio
+      if (aMano) {
+        var scarto = (Date.UTC(y, mo - 1, d, hh, mi) - r.ms) / 3600000 - lon / 15; scarto -= 24 * Math.round(scarto / 24);
+        if (Math.abs(scarto) > 4) out += '<p class="nat-avviso">Il fuso orario scelto sembra lontano da queste coordinate. Controlla Est o Ovest, e il Paese del fuso.</p>';
+      }
       // prima del 1920 queste città avevano regole dell'ora legale austriache: l'ora puo' differire di un'ora
       if (y < 1920 && ['Trieste', 'Gorizia', 'Trento', 'Bolzano'].indexOf(nomeLuogo) >= 0) out += '<p class="nat-avviso">Prima del 1920 in questa città l\'ora legale seguiva regole diverse: ascendente e Luna possono essere sbagliati.</p>';
       out += riassunto(P, noOra) + COME;
